@@ -4,21 +4,26 @@
         let pressedKeys = [];
 
         document.addEventListener('keydown', (event) => {
-            const key = event.key.toUpperCase();
+            const key = event.key.toUpperCase(); // normalize to uppercase
             pressedKeys.push(key);
 
+            // Keep only the last N keys
             if (pressedKeys.length > secretSequence.length) {
                 pressedKeys.shift();
             }
 
-            if (pressedKeys.join('') === secretSequence.join('')) {
+            // Compare the sequences
+            const pressedString = pressedKeys.join('');
+            const secretString = secretSequence.join('').toUpperCase(); // ensure uppercase
+
+            if (pressedString === secretString) {
                 callback();
-                pressedKeys = [];
+                pressedKeys = []; // reset
             }
         });
     }
 
-    // When the user types "GOAT", open the URL in a new about:blank window
+    // When the user types "GOAT", open the URL in a new tab
     enableSecretLetterCode(['G','O','A','T'], function() {
         window.open('https://sites.google.com/view/pkgcar', '_blank');
     });
